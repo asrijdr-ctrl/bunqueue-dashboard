@@ -62,7 +62,7 @@
     "start": "bun run scripts/dev.ts",
     "dev": "vite",
     "agent": "bun run agent/index.ts",
-    "build": "bun run typecheck && vite build && bun run scripts/gen-embed.ts && bun build scripts/serve.ts agent/dbReadWorker.ts agent/backup/standaloneWorker.ts --compile --minify --outfile bunqueue-dashboard",
+    "build": "bun run typecheck && vite build",
     "typecheck": "bun check --no-script && bun run typecheck:agent && bun run typecheck:examples && bun run typecheck:e2e",
     "typecheck:agent": "bun check --no-script -p tsconfig.agent.json",
     "typecheck:examples": "bun check --no-script -p tsconfig.examples.json",
