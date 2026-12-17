@@ -58,11 +58,12 @@
     "bun": ">=1.4.0"
   },
   "scripts": {
-    "prepack": "bun run version:check && bun run build && bun scripts/gen-embed.ts",
+    "prepack": "bun run version:check && bun run build",
     "start": "bun run scripts/dev.ts",
+    "postinstall": "node scripts/postinstall.js",
     "dev": "vite",
     "agent": "bun run agent/index.ts",
-    "build": "bun run typecheck && vite build && bun run scripts/gen-embed.ts",
+    "build": "bun run typecheck && vite build",
     "typecheck": "bun check --no-script && bun run typecheck:agent && bun run typecheck:examples && bun run typecheck:e2e",
     "typecheck:agent": "bun check --no-script -p tsconfig.agent.json",
     "typecheck:examples": "bun check --no-script -p tsconfig.examples.json",
@@ -110,7 +111,8 @@
     "quality:runtime-d": "bun run test:soak",
     "typecheck:e2e": "bun check --no-script -p tsconfig.e2e.json",
     "test:e2e:browser:managed": "bun run build && bun scripts/gen-embed.ts && playwright test -c playwright.managed.config.ts",
-    "test:e2e:docs": "bun run docs:build && playwright test -c playwright.docs.config.ts"
+    "test:e2e:docs": "bun run docs:build && playwright test -c playwright.docs.config.ts",
+    "postinstall": "node scripts/postinstall.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
