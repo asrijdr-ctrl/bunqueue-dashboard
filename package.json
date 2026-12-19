@@ -111,8 +111,7 @@
     "quality:runtime-d": "bun run test:soak",
     "typecheck:e2e": "bun check --no-script -p tsconfig.e2e.json",
     "test:e2e:browser:managed": "bun run build && bun scripts/gen-embed.ts && playwright test -c playwright.managed.config.ts",
-    "test:e2e:docs": "bun run docs:build && playwright test -c playwright.docs.config.ts",
-    "postinstall": "node scripts/postinstall.js"
+    "test:e2e:docs": "bun run docs:build && playwright test -c playwright.docs.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
