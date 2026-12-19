@@ -60,7 +60,6 @@
   "scripts": {
     "prepack": "bun run version:check && bun run build",
     "start": "bun run scripts/dev.ts",
-    "postinstall": "node scripts/postinstall.js",
     "dev": "vite",
     "agent": "bun run agent/index.ts",
     "build": "bun run typecheck && vite build",
